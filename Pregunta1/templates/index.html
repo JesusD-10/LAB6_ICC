@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Buscar Pokémon</title>
+</head>
+<body>
+    <h1>Buscar Pokémon</h1>
+
+    <form method="POST">
+        <label for="pokemon_name">Nombre del Pokémon:</label>
+        <input type="text" id="pokemon_name" name="pokemon_name" placeholder="Ejemplo: pikachu" required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% if pokemon %}
+        <h2>Características de {{ pokemon.name | capitalize }}</h2>
+
+        <h3>Tipos</h3>
+        <ul>
+            {% for t in pokemon.types %}
+                <li>{{ t }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Movimientos</h3>
+        <ul>
+            {% for m in pokemon.moves %}
+                <li>{{ m }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Imágenes</h3>
+        <img src="{{ pokemon.front_image }}" alt="Frontal" width="150">
+        <img src="{{ pokemon.back_image }}" alt="Trasera" width="150">
+    {% endif %}
+</body>
+</html>
